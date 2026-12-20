@@ -1,0 +1,32 @@
+diff --git a/get-constituents-historical.py b/get-constituents-historical.py
+index 6e15a19..8e2d8df 100644
+--- a/get-constituents-historical.py
++++ b/get-constituents-historical.py
+@@ -16,7 +16,7 @@ from tenacity import retry, stop_after_attempt, wait_exponential
+ 
+ # Import parsers from the main script
+ import importlib.util
+-spec = importlib.util.spec_from_file_location("get_constituents", "index-constituents-repo/get-constituents.py")
++spec = importlib.util.spec_from_file_location("get_constituents", "get-constituents.py")
+ gc = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(gc)
+ 
+@@ -112,16 +112,9 @@ class HistoricalFetcher:
+ 
+ # Index Definitions
+ FETCHERS = [
+-    HistoricalFetcher('sp500', 'S&P 500', 'https://www.slickcharts.com/sp500', gc.get_constituents_from_slickcharts),
+-    HistoricalFetcher('nasdaq100', 'NASDAQ 100', 'https://www.slickcharts.com/nasdaq100', gc.get_constituents_from_slickcharts),
+-    HistoricalFetcher('dowjones', 'Dow Jones', 'https://www.slickcharts.com/dowjones', gc.get_constituents_from_slickcharts),
+-    HistoricalFetcher('dax', 'DAX', 'https://www.bloomberg.com/quote/DAX:IND/members', gc.get_constituents_from_bloomberg, converter=lambda s: s.replace(':GR', '.DE')),
+-    HistoricalFetcher('hsi', 'HSI', 'https://www.bloomberg.com/quote/HSI:IND/members', gc.get_constituents_from_bloomberg, converter=lambda s: s.rjust(7, '0').replace(':', '.')),
+-    HistoricalFetcher('ftse100', 'FTSE 100', 'https://www.bloomberg.com/quote/UKX:IND/members', gc.get_constituents_from_bloomberg, converter=lambda s: s.replace(':LN', '.L')),
+-    HistoricalFetcher('ibex35', 'IBEX 35', 'https://en.wikipedia.org/wiki/IBEX_35', gc.get_constituents_from_wikipedia),
+-    HistoricalFetcher('ftsemib', 'FTSE MIB', 'https://en.wikipedia.org/wiki/FTSE_MIB', gc.get_constituents_from_wikipedia),
++    #HistoricalFetcher('ftsemib', 'FTSE MIB', 'https://en.wikipedia.org/wiki/FTSE_MIB', gc.get_constituents_from_wikipedia),
+     HistoricalFetcher('nifty50', 'NIFTY 50', 'https://en.wikipedia.org/wiki/NIFTY_50', gc.get_constituents_from_wikipedia, suffix='.NS'),
+-    HistoricalFetcher('asx200', 'S&P/ASX 200', 'https://en.wikipedia.org/wiki/S%26P/ASX_200', gc.get_constituents_from_wikipedia, suffix='.AX'),
++    #HistoricalFetcher('asx200', 'S&P/ASX 200', 'https://en.wikipedia.org/wiki/S%26P/ASX_200', gc.get_constituents_from_wikipedia, suffix='.AX'),
+ ]
+ 
+ def main():

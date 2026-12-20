@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# macOS / Editors
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Large regenerable dataset (run build_point_in_time_panel.py to regenerate)
+panel_dataset.parquet
+
+# Third-party reference repo (see patches/index-constituents-nifty50.patch)
+index-constituents/
+
+# Live paper trading logs & mutable ledger state
+paper_ledger/
+paper_trading/ledger/
